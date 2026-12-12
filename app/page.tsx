@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 import { Vitrine } from "@/components/vitrine"
 import { Servicos } from "@/components/servicos"
+import { Abertura } from "@/components/abertura"
 import { buscarProdutos } from "@/lib/produtos"
 import { WHATSAPP } from "@/lib/config"
 
@@ -17,6 +18,8 @@ export default function Home() {
 
   return (
     <main>
+      <Abertura />
+
       <Suspense fallback={<p className="bg-muted px-4 py-16 text-center">Carregando peças…</p>}>
         <VitrineDados />
       </Suspense>

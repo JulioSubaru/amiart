@@ -60,3 +60,11 @@
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background text-foreground antialiased; }
 }
+
+/* Links internos (#pecas, #contato) param logo abaixo do topo fixo */
+html {
+  scroll-padding-top: 72px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
