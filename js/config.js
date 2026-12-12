@@ -3,7 +3,7 @@
 // Nunca coloque a chave "service_role" aqui.
 // WhatsApp: número com DDI e DDD, só dígitos (ex.: 5511999999999).
 window.AMIART_CONFIG = {
-  SUPABASE_URL: '//zermatbszzqlhwvsdpzn.supabase.co',
+  SUPABASE_URL: 'https://zermatbszzqlhwvsdpzn.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_ZX3bIwjhBh7Fz0oamvEm_g_ZiMDlKNu',
   WHATSAPP: '+5511948064132',
 };
