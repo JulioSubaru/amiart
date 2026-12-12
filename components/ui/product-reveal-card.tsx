@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion"
 import { buttonVariants } from "@/components/ui/button"
 import { MessageCircle, Heart } from "lucide-react"
+import { notificar } from "@/lib/notificar"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
@@ -15,7 +16,7 @@ interface ProductRevealCardProps {
   description?: string
   features?: string[]
   href?: string
-  whatsappHref?: string
+  orderHref?: string
   onFavorite?: () => void
   enableAnimations?: boolean
   className?: string
@@ -31,7 +32,7 @@ export function ProductRevealCard({
   description = "",
   features = [],
   href,
-  whatsappHref,
+  orderHref,
   onFavorite,
   enableAnimations = true,
   className,
@@ -46,6 +47,7 @@ export function ProductRevealCard({
   const handleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation()
     setIsFavorite(!isFavorite)
+    notificar(isFavorite ? `"${name}" saiu dos favoritos.` : `"${name}" foi para os favoritos.`, "info")
     onFavorite?.()
   }
 
@@ -165,13 +167,13 @@ export function ProductRevealCard({
       <motion.div
         variants={overlayVariants}
         aria-hidden={!revealed}
-        className="absolute inset-x-0 bottom-0 top-[45%] flex flex-col justify-end bg-background/95 backdrop-blur-xl"
+        className="absolute inset-x-0 bottom-0 rounded-t-2xl border-t border-border/50 bg-background/95 shadow-[0_-12px_30px_-18px_rgb(0_0_0/0.35)] backdrop-blur-xl"
       >
-        <div className="space-y-4 p-5">
+        <div className="space-y-3 p-5">
           <motion.div variants={contentVariants}>
             <h4 className="mb-2 font-semibold">Sobre a peça</h4>
             <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
-            {href && <p className="mt-2 text-xs font-semibold text-primary">Clique para ver detalhes e encomendar</p>}
+            {href && <p className="mt-2 text-xs font-semibold text-primary">Clique para ver detalhes</p>}
           </motion.div>
 
           {features.length > 0 && (
@@ -185,12 +187,14 @@ export function ProductRevealCard({
           )}
 
           <motion.div variants={contentVariants} className="space-y-3">
-            {whatsappHref && (
+            {orderHref && (
               <motion.a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener"
-                onClick={e => e.stopPropagation()}
+                href={orderHref}
+                onClick={e => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  router.push(orderHref)
+                }}
                 variants={buttonMotion}
                 initial="rest"
                 whileHover="hover"
@@ -201,7 +205,7 @@ export function ProductRevealCard({
                 )}
               >
                 <MessageCircle className="mr-2 h-4 w-4" />
-                Encomendar pelo WhatsApp
+                Encomendar
               </motion.a>
             )}
           </motion.div>

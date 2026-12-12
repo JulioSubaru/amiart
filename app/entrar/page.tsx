@@ -4,6 +4,8 @@ import { Suspense, useState, type FormEvent } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { supabase } from "@/lib/supabase"
 import { erroAuth, emailValido } from "@/lib/seguranca"
+import { notificar, atualizarNotificacao } from "@/lib/notificar"
+import { destinoSeguro } from "@/lib/destino"
 
 function Formulario() {
   const router = useRouter()
@@ -18,14 +20,16 @@ function Formulario() {
     if (!supabase) return
     setEnviando(true)
     setMsg("Entrando…")
+    const aviso = notificar("Entrando…", "carregando")
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password: senha })
     setEnviando(false)
-    if (error) { setMsg(erroAuth(error)); return }
+    if (error) { setMsg(erroAuth(error)); atualizarNotificacao(aviso, erroAuth(error), "erro"); return }
+    setMsg("")
+    atualizarNotificacao(aviso, "Você entrou na sua conta.")
     const { data: usuario } = await supabase.rpc("meu_username")
     // Só volta para páginas internas (evita redirecionar para outro site)
-    const voltar = params.get("voltar") ?? ""
-    const destino = /^\/[a-z0-9-]+$/i.test(voltar) ? voltar : "/"
-    router.push(usuario ? destino : "/cadastro")
+    const destino = destinoSeguro(params.get("voltar"))
+    router.push(usuario ? destino : `/cadastro?voltar=${encodeURIComponent(destino)}`)
   }
 
   if (!supabase) return <p className="p-6">Site ainda não conectado ao Supabase (variáveis de ambiente).</p>
@@ -46,7 +50,7 @@ function Formulario() {
         Entrar
       </button>
       <p role="status" aria-live="polite" className="min-h-5 text-sm">{msg}</p>
-      <p className="text-center text-sm">Ainda não tem conta? <a href="/cadastro" className="underline">Criar conta</a></p>
+      <p className="text-center text-sm">Ainda não tem conta? <a href={`/cadastro?voltar=${encodeURIComponent(destinoSeguro(params.get("voltar")))}`} className="underline">Criar conta</a></p>
     </form>
   )
 }

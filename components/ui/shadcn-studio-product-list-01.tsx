@@ -12,7 +12,7 @@ export type ProductItem = {
   price: number | null // em centavos
   soldOut?: boolean
   href?: string
-  whatsappHref?: string
+  orderHref?: string
   features?: string[]
 }
 
@@ -43,7 +43,7 @@ const ProductList = ({ products }: ProductProps) => {
               features={product.features}
               price={product.soldOut ? "Esgotado" : product.price == null ? "Preço a combinar" : brl(product.price)}
               href={product.href}
-              whatsappHref={product.whatsappHref}
+              orderHref={product.orderHref}
             />
           ))}
         </div>

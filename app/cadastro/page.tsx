@@ -1,10 +1,15 @@
 "use client"
 
-import { useEffect, useState, type FormEvent } from "react"
+import { Suspense, useEffect, useState, type FormEvent } from "react"
+import { useSearchParams } from "next/navigation"
 import { supabase } from "@/lib/supabase"
+import { FormPerfil } from "@/components/form-perfil"
+import { notificar } from "@/lib/notificar"
+import { perfilCompleto, type Perfil } from "@/lib/conta"
+import { destinoSeguro } from "@/lib/destino"
 import { REGRAS_SENHA, senhaForte, emailValido, limparUsername, problemaUsername, erroAuth } from "@/lib/seguranca"
 
-type Etapa = "carregando" | "email" | "usuario" | "pronto" | "naoConfigurado"
+type Etapa = "carregando" | "email" | "usuario" | "dados" | "pronto" | "naoConfigurado"
 
 const MENSAGENS_USUARIO: Record<string, string> = {
   formato: "Use só letras, números, ponto e _ (de 3 a 30).",
@@ -14,7 +19,9 @@ const MENSAGENS_USUARIO: Record<string, string> = {
   nao_logado: "Sua sessão expirou. Entre de novo.",
 }
 
-export default function CadastroPage() {
+function Cadastro() {
+  const voltar = destinoSeguro(useSearchParams().get("voltar"))
+  const [perfil, setPerfil] = useState<Perfil | null>(null)
   const [etapa, setEtapa] = useState<Etapa>("carregando")
   const [email, setEmail] = useState("")
   const [senha, setSenha] = useState("")
@@ -34,8 +41,14 @@ export default function CadastroPage() {
     if (!supabase) { setEtapa("naoConfigurado"); return }
     supabase.auth.getSession().then(async ({ data }) => {
       if (!data.session) { setEtapa("email"); return }
-      const { data: nome } = await supabase!.rpc("meu_username")
-      setEtapa(nome ? "pronto" : "usuario")
+      const { data: p, error } = await supabase!.rpc("meu_perfil")
+      if (error) {
+        const { data: nome } = await supabase!.rpc("meu_username")
+        setEtapa(nome ? "dados" : "usuario")
+        return
+      }
+      setPerfil(p as Perfil | null)
+      setEtapa(!p?.username ? "usuario" : perfilCompleto(p as Perfil) ? "pronto" : "dados")
     })
   }, [])
 
@@ -46,7 +59,7 @@ export default function CadastroPage() {
     setMsgEmail("Criando conta…")
     const { data, error } = await supabase.auth.signUp({ email: email.trim().toLowerCase(), password: senha })
     setEnviando(false)
-    if (error) { setMsgEmail(erroAuth(error)); return }
+    if (error) { setMsgEmail(erroAuth(error)); notificar(erroAuth(error), "erro"); return }
     setSenha("")
     setConfirma("")
     if (!data.session) {
@@ -54,6 +67,7 @@ export default function CadastroPage() {
       return
     }
     setMsgEmail("")
+    notificar("Conta criada! Agora escolha seu usuário.")
     setEtapa("usuario")
   }
 
@@ -62,18 +76,20 @@ export default function CadastroPage() {
     if (!supabase || problema) return
     setMsgUsuario("Salvando…")
     const { data, error } = await supabase.rpc("escolher_username", { p_username: usuario })
-    if (error) { setMsgUsuario("Não foi possível salvar agora. Tente de novo."); return }
-    if (data?.ok || data?.erro === "ja_escolhido") { setEtapa("pronto"); return }
-    setMsgUsuario(MENSAGENS_USUARIO[data?.erro] ?? "Não foi possível salvar.")
+    if (error) { setMsgUsuario("Não foi possível salvar agora. Tente de novo."); notificar("Não foi possível salvar o usuário.", "erro"); return }
+    if (data?.ok || data?.erro === "ja_escolhido") { notificar("Usuário salvo!"); setEtapa("dados"); return }
+    const msg = MENSAGENS_USUARIO[data?.erro] ?? "Não foi possível salvar."
+    setMsgUsuario(msg)
+    notificar(msg, "erro")
   }
 
-  const indice = { email: 0, usuario: 1, pronto: 2 } as Record<string, number>
+  const indice = { email: 0, usuario: 1, dados: 2, pronto: 3 } as Record<string, number>
 
   return (
     <main className="mx-auto my-8 max-w-md rounded-2xl border bg-card p-6">
       {etapa !== "carregando" && etapa !== "naoConfigurado" && (
         <div className="mb-5 flex gap-1.5" aria-hidden="true">
-          {[0, 1, 2].map(i => (
+          {[0, 1, 2, 3].map(i => (
             <i key={i} className={`h-1.5 flex-1 rounded-full ${i <= (indice[etapa] ?? 0) ? "bg-primary" : "bg-border"}`} />
           ))}
         </div>
@@ -116,7 +132,7 @@ export default function CadastroPage() {
             Continuar
           </button>
           <p role="status" aria-live="polite" className="min-h-5 text-sm">{msgEmail}</p>
-          <p className="text-center text-sm">Já tem conta? <a href="/entrar" className="underline">Entrar</a></p>
+          <p className="text-center text-sm">Já tem conta? <a href={voltar !== "/" ? `/entrar?voltar=${encodeURIComponent(voltar)}` : "/entrar"} className="underline">Entrar</a></p>
         </form>
       )}
 
@@ -143,14 +159,32 @@ export default function CadastroPage() {
         </form>
       )}
 
-      {etapa === "pronto" && (
+      {etapa === "dados" && (
         <div className="space-y-4">
           <span className="text-xs font-semibold text-muted-foreground">Etapa 3 de 3</span>
-          <h1 className="text-2xl font-bold">Conta criada</h1>
-          <p className="text-muted-foreground">Pronto! Agora você já pode navegar pela loja.</p>
-          <a href="/" className="block rounded-full bg-primary py-3 text-center font-bold text-primary-foreground">Ir para a loja</a>
+          <h1 className="text-2xl font-bold">Seus dados</h1>
+          <p className="text-muted-foreground">Para o ateliê saber quem está encomendando.</p>
+          <FormPerfil inicial={perfil} textoBotao="Concluir cadastro" onSalvo={() => setEtapa("pronto")} />
+        </div>
+      )}
+
+      {etapa === "pronto" && (
+        <div className="space-y-4">
+          <h1 className="text-2xl font-bold">Conta pronta</h1>
+          <p className="text-muted-foreground">{voltar !== "/" ? "Tudo certo! Volte para a peça e faça sua encomenda." : "Pronto! Agora você já pode encomendar as peças."}</p>
+          <a href={voltar !== "/" ? voltar : "/#pecas"} className="block rounded-full bg-primary py-3 text-center font-bold text-primary-foreground">
+            {voltar !== "/" ? "Voltar para a peça" : "Ver as peças"}
+          </a>
         </div>
       )}
     </main>
+  )
+}
+
+export default function CadastroPage() {
+  return (
+    <Suspense fallback={<main className="mx-auto my-8 max-w-md p-6">Carregando…</main>}>
+      <Cadastro />
+    </Suspense>
   )
 }

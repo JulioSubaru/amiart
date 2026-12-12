@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
+import { Notificacoes } from "@/components/notificacoes"
 
 export const metadata: Metadata = {
   title: "Amiart — Amigurumis feitos à mão",
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen">
         <SiteHeader />
         {children}
+        <Notificacoes />
       </body>
     </html>
   )

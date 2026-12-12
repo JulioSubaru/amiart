@@ -1,7 +1,6 @@
 "use client"
 
 import ProductList, { type ProductItem } from "@/components/ui/shadcn-studio-product-list-01"
-import { linkEncomenda } from "@/lib/encomenda"
 import type { ProdutoRow } from "@/lib/produtos"
 
 export function Vitrine({ produtos, erro }: { produtos: ProdutoRow[]; erro: boolean }) {
@@ -22,7 +21,7 @@ export function Vitrine({ produtos, erro }: { produtos: ProdutoRow[]; erro: bool
     href: `/peca/${p.id}`,
     price: p.preco_centavos,
     soldOut: p.estoque === 0,
-    whatsappHref: p.estoque === 0 ? "" : linkEncomenda(p.nome, p.preco_centavos),
+    orderHref: p.estoque === 0 ? "" : `/peca/${p.id}#encomendar`,
   }))
 
   return <ProductList products={itens} />
