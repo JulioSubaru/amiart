@@ -117,6 +117,20 @@ html {
   50% { transform: translate3d(4%, -3%, 0) scale(1.06) rotate(4deg); }
   100% { transform: translate3d(-3%, 4%, 0) scale(1.03) rotate(-3deg); }
 }
+/* Celular: camada menor e movimento só de deslocamento (menos memória de GPU no iPhone) */
+@media (max-width: 1023px) {
+  .fundo-manchas {
+    inset: -6%;
+    will-change: auto;
+    animation-name: fundo-respira-leve;
+    animation-duration: 18s;
+  }
+}
+@keyframes fundo-respira-leve {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(3%, -2.5%, 0); }
+  100% { transform: translate3d(-2.5%, 3%, 0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .fundo-manchas { animation: none; }
 }

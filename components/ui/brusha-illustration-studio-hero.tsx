@@ -2265,7 +2265,9 @@ const HeroIllustration = () => {
 
     let onScreen = true
 
-    const sync = () => setLoopsRun(onScreen && !document.hidden)
+    // Amiart: no celular e tablet a cena fica parada (só a entrada anima), para economizar bateria e memória
+    const telaPequena = window.matchMedia('(max-width: 1023px)')
+    const sync = () => setLoopsRun(onScreen && !document.hidden && !telaPequena.matches)
 
     const observer = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting
@@ -2274,10 +2276,12 @@ const HeroIllustration = () => {
 
     observer.observe(element)
     document.addEventListener('visibilitychange', sync)
+    telaPequena.addEventListener('change', sync)
 
     return () => {
       observer.disconnect()
       document.removeEventListener('visibilitychange', sync)
+      telaPequena.removeEventListener('change', sync)
     }
   }, [])
 
@@ -2554,6 +2558,15 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 /* layers that run far past the frame's edges (ground, grass) get a wider filter region */
 .lm-piece.lm-piece-wide {
   filter: url(#lumora-paper-wide);
+}
+
+/* Amiart: no celular e tablet o filtro de papel (feTurbulence refeito a cada quadro,
+   numa faixa 2,4× mais larga que a tela) esgotava a memória e o Safari recarregava a página */
+@media (max-width: 1023px) {
+  .lm-piece,
+  .lm-piece.lm-piece-wide {
+    filter: none;
+  }
 }
 
 /* The artwork ignores the pointer (so it never blocks the copy or CTAs), except
