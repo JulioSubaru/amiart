@@ -23,6 +23,9 @@
       return;
     }
     const {data: usuario} = await db.rpc('meu_username');
-    location.href = usuario ? '/' : '/cadastro.html';
+    const voltar = new URLSearchParams(location.search).get('voltar') || '';
+    // Só volta para páginas do próprio site (evita redirecionar para outro domínio)
+    const destino = /^[a-z0-9_-]+\.html$/i.test(voltar) ? '/' + voltar : '/';
+    location.href = usuario ? destino : '/cadastro.html';
   });
 })();

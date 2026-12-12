@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Amiart — Amigurumis feitos à mão</title>
-  <meta name="description" content="Amigurumis de crochê feitos à mão no ateliê Amiart.">
+  <meta name="description" content="Amigurumis de crochê feitos à mão no ateliê Amiart. Compre online.">
   <link rel="icon" type="image/png" href="/img/logo.png">
   <link rel="stylesheet" href="/css/site.css">
 </head>
@@ -17,6 +17,7 @@
       <a href="#contato">Contato</a>
     </nav>
     <a class="entrar" href="/entrar.html">Entrar</a>
+    <a class="carrinho-link" href="/carrinho.html">Carrinho (<span id="contCarrinho">0</span>)</a>
   </header>
 
   <section class="heroi">
@@ -44,20 +45,7 @@
 
   <section id="pecas" class="bloco">
     <h2>Peças</h2>
-    <div class="grade">
-        <figure class="item"><img src="/img/produtos/1.jpg" alt="Amigurumi artesanal de crochê, peça 1" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/2.jpg" alt="Amigurumi artesanal de crochê, peça 2" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/3.jpg" alt="Amigurumi artesanal de crochê, peça 3" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/4.jpg" alt="Amigurumi artesanal de crochê, peça 4" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/5.jpg" alt="Amigurumi artesanal de crochê, peça 5" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/6.jpg" alt="Amigurumi artesanal de crochê, peça 6" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/7.jpg" alt="Amigurumi artesanal de crochê, peça 7" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/8.jpg" alt="Amigurumi artesanal de crochê, peça 8" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/9.jpg" alt="Amigurumi artesanal de crochê, peça 9" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/10.jpg" alt="Amigurumi artesanal de crochê, peça 10" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/11.jpg" alt="Amigurumi artesanal de crochê, peça 11" loading="lazy" width="900" height="900"></figure>
-        <figure class="item"><img src="/img/produtos/12.jpg" alt="Amigurumi artesanal de crochê, peça 12" loading="lazy" width="900" height="900"></figure>
-    </div>
+    <div class="grade" id="grade" aria-live="polite">Carregando peças…</div>
   </section>
 
   <section id="contato" class="bloco contato">
@@ -71,6 +59,10 @@
     <p>© Amiart ateliê. Todos os direitos reservados.</p>
   </footer>
 
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/seguranca.js"></script>
+  <script src="/js/loja.js"></script>
   <script src="/js/contato.js"></script>
 </body>
 </html>
