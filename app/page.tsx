@@ -2,6 +2,7 @@ import { Suspense } from "react"
 import { Vitrine } from "@/components/vitrine"
 import { Servicos } from "@/components/servicos"
 import { Abertura } from "@/components/abertura"
+import { Homenagem } from "@/components/homenagem"
 import { buscarProdutos } from "@/lib/produtos"
 import { WHATSAPP } from "@/lib/config"
 
@@ -33,6 +34,8 @@ export default function Home() {
           Chamar no WhatsApp
         </a>
       </section>
+
+      <Homenagem />
 
       <footer className="px-5 py-8 text-center text-sm text-muted-foreground">
         © Amiart ateliê. Todos os direitos reservados.
