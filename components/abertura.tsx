@@ -8,12 +8,34 @@ import { INSTAGRAM_BEATRIZ } from "@/lib/equipe"
 const archivo = Archivo({ subsets: ["latin"], weight: "variable", axes: ["wdth"], variable: "--font-archivo", display: "swap" })
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" })
 
+// Cartão compacto da Beatriz (celular e tablet), no meio da abertura
+const cartaoBeatriz = (
+  <div className="lm-pad-x relative z-10 -mb-12 pt-6 sm:-mb-20 lg:hidden">
+    <div className="mx-auto flex max-w-md items-center gap-4 rounded-3xl border border-white/80 bg-white/95 p-3 pr-4 shadow-[0_18px_40px_-24px_rgb(120_80_160/0.55)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/equipe/beatriz.webp" alt="Beatriz, responsável pela Amiart" width={112} height={112} decoding="async"
+              className="h-24 w-24 shrink-0 rounded-2xl object-cover object-[center_30%] sm:h-28 sm:w-28" />
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center gap-1 text-lg font-bold leading-tight">
+                Beatriz <BadgeCheck className="h-4 w-4 text-primary" aria-label="responsável" />
+              </p>
+              <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">Faz as peças e cuida das encomendas da Amiart.</p>
+              <a href={INSTAGRAM_BEATRIZ} target="_blank" rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-primary-foreground">
+                <AtSign className="h-3.5 w-3.5" /> Seguir no Instagram
+              </a>
+            </div>
+          </div>
+  </div>
+)
+
 // Abertura ilustrada no topo da página inicial. Usa o topo do site (com a conta), não o menu do bloco.
 export function Abertura() {
   return (
     <div className={`${archivo.variable} ${figtree.variable} relative [--altura-topo:65px]`}>
       <Brusha
         hideNav
+        slot={cartaoBeatriz}
         brand="Amiart ateliê"
         copy={{
           headline: ["Amigurumis", "feitos à mão"],
@@ -44,24 +66,6 @@ export function Abertura() {
         />
       </div>
 
-      {/* No celular e tablet: cartão compacto logo abaixo da abertura */}
-      <div className="relative z-10 -mt-8 px-4 lg:hidden">
-        <div className="mx-auto flex max-w-md items-center gap-4 rounded-3xl border border-white/80 bg-white/95 p-3 pr-4 shadow-[0_18px_40px_-24px_rgb(120_80_160/0.55)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/equipe/beatriz.webp" alt="Beatriz, responsável pela Amiart" width={112} height={112} loading="lazy" decoding="async"
-            className="h-24 w-24 shrink-0 rounded-2xl object-cover object-[center_30%] sm:h-28 sm:w-28" />
-          <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1 text-lg font-bold leading-tight">
-              Beatriz <BadgeCheck className="h-4 w-4 text-primary" aria-label="responsável" />
-            </p>
-            <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">Faz as peças e cuida das encomendas da Amiart.</p>
-            <a href={INSTAGRAM_BEATRIZ} target="_blank" rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-primary-foreground">
-              <AtSign className="h-3.5 w-3.5" /> Seguir no Instagram
-            </a>
-          </div>
-        </div>
-      </div>
     </div>
   )
 }

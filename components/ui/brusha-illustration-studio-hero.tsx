@@ -67,6 +67,8 @@ export interface BrushaProps {
   reducedMotion?: boolean
   /** Amiart: esconde o menu próprio do bloco (o site já tem o seu topo) */
   hideNav?: boolean
+  /** Amiart: conteúdo extra logo abaixo do texto e dos botões (ex.: cartão no celular) */
+  slot?: ReactNode
   /** Extra classes for the outer wrapper */
   className?: string
 }
@@ -208,6 +210,7 @@ interface BrushaContextValue {
   GIRL: BrushaImage & { hoverSrc: string }
   LOGO: BrushaImage
   HIDE_NAV: boolean
+  SLOT: ReactNode
   NAV_LINKS: Array< { label: string; href: string } >
   COPY: NonNullable< BrushaProps['copy'] >
   REDUCED: boolean | undefined
@@ -2371,12 +2374,13 @@ const HeroIllustration = () => {
 
 
 const HeroSection = () => {
-  const { HIDE_NAV } = useBrusha()
+  const { HIDE_NAV, SLOT } = useBrusha()
 
   return (
     <section className={cn('lm-card lm-grain bg-lm-card font-lm-sans text-lm-ink relative isolate flex w-full flex-col overflow-hidden antialiased', HIDE_NAV && 'pt-[max(16px,calc(1.7*var(--u)))]')}>
       {!HIDE_NAV && <HeroNavbar />}
       <HeroContent />
+      {SLOT}
       <HeroIllustration />
     </section>
   )
@@ -2825,6 +2829,7 @@ const Brusha = ({
   },
   reducedMotion,
   hideNav,
+  slot,
   className
 }: BrushaProps) => {
   const value: BrushaContextValue = {
@@ -2834,7 +2839,8 @@ const Brusha = ({
     NAV_LINKS: navLinks,
     COPY: copy,
     REDUCED: reducedMotion,
-    HIDE_NAV: hideNav ?? false
+    HIDE_NAV: hideNav ?? false,
+    SLOT: slot ?? null
   }
 
   return (
