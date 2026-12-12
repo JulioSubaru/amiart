@@ -1,0 +1,206 @@
+"use client"
+
+import { motion, useReducedMotion } from "framer-motion"
+import { buttonVariants } from "@/components/ui/button"
+import { ShoppingCart, Heart } from "lucide-react"
+import { useState } from "react"
+import { cn } from "@/lib/utils"
+
+interface ProductRevealCardProps {
+  name?: string
+  price?: string
+  image?: string
+  imgAlt?: string
+  description?: string
+  features?: string[]
+  onAdd?: () => void
+  onFavorite?: () => void
+  enableAnimations?: boolean
+  className?: string
+}
+
+// Card com revelação no hover (no toque, um toque abre e outro fecha).
+// Adaptado do componente original: sem avaliações e sem recursos fixos de fone.
+export function ProductRevealCard({
+  name = "Peça de crochê",
+  price = "Preço a combinar",
+  image = "",
+  imgAlt,
+  description = "",
+  features = [],
+  onAdd,
+  onFavorite,
+  enableAnimations = true,
+  className,
+}: ProductRevealCardProps) {
+  const [isFavorite, setIsFavorite] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [tapped, setTapped] = useState(false)
+  const shouldReduceMotion = useReducedMotion()
+  const shouldAnimate = enableAnimations && !shouldReduceMotion
+  const revealed = hovered || tapped
+
+  const handleFavorite = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    setIsFavorite(!isFavorite)
+    onFavorite?.()
+  }
+
+  const containerVariants = {
+    rest: { scale: 1, y: 0, filter: "blur(0px)" },
+    hover: shouldAnimate
+      ? {
+          scale: 1.03,
+          y: -8,
+          filter: "blur(0px)",
+          transition: { type: "spring" as const, stiffness: 300, damping: 30, mass: 0.8 },
+        }
+      : {},
+  }
+
+  const imageVariants = {
+    rest: { scale: 1 },
+    hover: { scale: shouldAnimate ? 1.1 : 1 },
+  }
+
+  const overlayVariants = {
+    rest: { y: "100%", opacity: 0, filter: "blur(4px)" },
+    hover: {
+      y: "0%",
+      opacity: 1,
+      filter: "blur(0px)",
+      transition: {
+        type: "spring" as const,
+        stiffness: 400,
+        damping: 28,
+        mass: 0.6,
+        staggerChildren: 0.1,
+        delayChildren: 0.1,
+      },
+    },
+  }
+
+  const contentVariants = {
+    rest: { opacity: 0, y: 20, scale: 0.95 },
+    hover: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { type: "spring" as const, stiffness: 400, damping: 25, mass: 0.5 },
+    },
+  }
+
+  const buttonMotion = {
+    rest: { scale: 1, y: 0 },
+    hover: shouldAnimate
+      ? { scale: 1.05, y: -2, transition: { type: "spring" as const, stiffness: 400, damping: 25 } }
+      : {},
+    tap: shouldAnimate ? { scale: 0.95 } : {},
+  }
+
+  const favoriteVariants = {
+    rest: { scale: 1, rotate: 0 },
+    favorite: {
+      scale: [1, 1.3, 1],
+      rotate: [0, 10, -10, 0],
+      transition: { duration: 0.5, ease: "easeInOut" as const },
+    },
+  }
+
+  return (
+    <motion.div
+      data-slot="product-reveal-card"
+      initial="rest"
+      animate={revealed ? "hover" : "rest"}
+      variants={containerVariants}
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+      onPointerUp={e => {
+        // Só toque abre/fecha no celular; no computador quem manda é o mouse
+        if (e.pointerType === "touch") setTapped(!tapped)
+      }}
+      className={cn(
+        "relative w-full overflow-hidden rounded-2xl border border-border/50 bg-card text-card-foreground",
+        "cursor-pointer shadow-lg shadow-black/5 group",
+        className,
+      )}
+    >
+      {/* Imagem */}
+      <div className="relative overflow-hidden">
+        <motion.img
+          src={image}
+          alt={imgAlt ?? name}
+          className="aspect-square w-full object-cover"
+          variants={imageVariants}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+
+        {/* Favoritar */}
+        <motion.button
+          type="button"
+          aria-label={isFavorite ? "Remover dos favoritos" : "Favoritar"}
+          onClick={handleFavorite}
+          variants={favoriteVariants}
+          animate={isFavorite ? "favorite" : "rest"}
+          className={cn(
+            "absolute top-4 right-4 rounded-full border border-white/20 p-2 backdrop-blur-sm",
+            isFavorite ? "bg-red-500 text-white" : "bg-white/20 text-white hover:bg-white/30",
+          )}
+        >
+          <Heart className={cn("h-4 w-4", isFavorite && "fill-current")} />
+        </motion.button>
+      </div>
+
+      {/* Conteúdo sempre visível */}
+      <div className="space-y-2 p-5">
+        <h3 className="text-lg leading-tight font-bold tracking-tight">{name}</h3>
+        <span className="text-xl font-bold text-primary">{price}</span>
+      </div>
+
+      {/* Revelação ao passar o mouse */}
+      <motion.div
+        variants={overlayVariants}
+        className="absolute inset-0 flex flex-col justify-end bg-background/95 backdrop-blur-xl"
+      >
+        <div className="space-y-4 p-5">
+          <motion.div variants={contentVariants}>
+            <h4 className="mb-2 font-semibold">Sobre a peça</h4>
+            <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+          </motion.div>
+
+          {features.length > 0 && (
+            <motion.div variants={contentVariants} className="grid grid-cols-2 gap-3 text-xs">
+              {features.map(f => (
+                <div key={f} className="rounded-lg bg-muted/50 p-2 text-center font-semibold">
+                  {f}
+                </div>
+              ))}
+            </motion.div>
+          )}
+
+          <motion.div variants={contentVariants} className="space-y-3">
+            <motion.button
+              type="button"
+              onClick={e => {
+                e.stopPropagation()
+                onAdd?.()
+              }}
+              variants={buttonMotion}
+              initial="rest"
+              whileHover="hover"
+              whileTap="tap"
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "h-11 w-full font-medium shadow-lg shadow-primary/25",
+              )}
+            >
+              <ShoppingCart className="mr-2 h-4 w-4" />
+              Adicionar ao carrinho
+            </motion.button>
+          </motion.div>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
