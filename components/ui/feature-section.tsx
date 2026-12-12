@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface Feature {
@@ -29,8 +30,17 @@ export function FeatureSteps({
 }: FeatureStepsProps) {
   const [currentFeature, setCurrentFeature] = useState(0)
   const [progress, setProgress] = useState(0)
+  // Quando a pessoa escolhe um passo, a troca automática para
+  const [paused, setPaused] = useState(false)
+
+  const goTo = (index: number) => {
+    setCurrentFeature((index + features.length) % features.length)
+    setProgress(0)
+    setPaused(true)
+  }
 
   useEffect(() => {
+    if (paused) return
     const timer = setInterval(() => {
       if (progress < 100) {
         setProgress((prev) => prev + 100 / (autoPlayInterval / 100))
@@ -41,7 +51,7 @@ export function FeatureSteps({
     }, 100)
 
     return () => clearInterval(timer)
-  }, [progress, features.length, autoPlayInterval])
+  }, [progress, features.length, autoPlayInterval, paused])
 
   return (
     <div className={cn("p-8 md:p-12", className)}>
@@ -51,13 +61,16 @@ export function FeatureSteps({
         </h2>
 
         <div className="flex flex-col md:grid md:grid-cols-2 gap-6 md:gap-10">
-          <div className="order-2 md:order-1 space-y-8">
+          <div className="order-2 md:order-1 space-y-3">
             {features.map((feature, index) => (
-              <motion.div
+              <motion.button
+                type="button"
                 key={index}
-                className="flex items-center gap-6 md:gap-8"
-                initial={{ opacity: 0.3 }}
-                animate={{ opacity: index === currentFeature ? 1 : 0.3 }}
+                onClick={() => goTo(index)}
+                aria-current={index === currentFeature ? "step" : undefined}
+                className="flex w-full items-center gap-6 rounded-xl p-2 text-left transition-colors hover:bg-muted/60 md:gap-8"
+                initial={{ opacity: 0.4 }}
+                animate={{ opacity: index === currentFeature ? 1 : 0.45 }}
                 transition={{ duration: 0.5 }}
               >
                 <motion.div
@@ -82,8 +95,13 @@ export function FeatureSteps({
                   <p className="text-sm md:text-lg text-muted-foreground">
                     {feature.content}
                   </p>
+                  {index === currentFeature && !paused && (
+                    <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-muted">
+                      <div className="h-full bg-primary transition-[width] duration-100" style={{ width: `${progress}%` }} />
+                    </div>
+                  )}
                 </div>
-              </motion.div>
+              </motion.button>
             ))}
           </div>
 
@@ -117,6 +135,25 @@ export function FeatureSteps({
               )}
             </AnimatePresence>
           </div>
+        </div>
+
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <button type="button" onClick={() => goTo(currentFeature - 1)} aria-label="Passo anterior"
+            className="rounded-full border p-2 hover:bg-muted">
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <span className="min-w-28 text-center text-sm font-semibold text-muted-foreground">
+            Passo {currentFeature + 1} de {features.length}
+          </span>
+          <button type="button" onClick={() => goTo(currentFeature + 1)} aria-label="Próximo passo"
+            className="rounded-full border p-2 hover:bg-muted">
+            <ChevronRight className="h-5 w-5" />
+          </button>
+          <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Continuar sozinho" : "Pausar"}
+            className="ml-2 inline-flex items-center gap-1 rounded-full border px-3 py-2 text-sm hover:bg-muted">
+            {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            {paused ? "Continuar" : "Pausar"}
+          </button>
         </div>
       </div>
     </div>

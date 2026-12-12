@@ -14,6 +14,7 @@ export function Vitrine({ produtos, erro }: { produtos: ProdutoRow[]; erro: bool
     description: p.descricao,
     image: p.imagem,
     imgAlt: p.nome,
+    href: `/peca/${p.id}`,
     price: p.preco_centavos,
     soldOut: p.estoque === 0,
   }))

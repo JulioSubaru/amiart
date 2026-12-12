@@ -18,7 +18,7 @@ export default function Home() {
 
   return (
     <main>
-      <section className="bg-gradient-to-b from-sky-100 to-background px-5 py-20 text-center">
+      <section className="bg-gradient-to-b from-sky-100 to-background px-5 py-12 text-center">
         <h1 className="mx-auto max-w-3xl text-4xl font-bold sm:text-5xl">
           Amigurumis feitos à mão, um ponto de cada vez.
         </h1>
@@ -29,15 +29,15 @@ export default function Home() {
         </div>
       </section>
 
+      <Suspense fallback={<p className="bg-muted px-4 py-16 text-center">Carregando peças…</p>}>
+        <VitrineDados />
+      </Suspense>
+
       <section id="historia">
         <Historia />
       </section>
 
       <Servicos />
-
-      <Suspense fallback={<p className="bg-muted px-4 py-16 text-center">Carregando peças…</p>}>
-        <VitrineDados />
-      </Suspense>
 
       <section id="contato" className="px-5 py-16 text-center">
         <h2 className="text-3xl font-semibold">Encomendas e contato</h2>

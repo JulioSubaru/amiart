@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion"
 import { buttonVariants } from "@/components/ui/button"
 import { ShoppingCart, Heart } from "lucide-react"
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 
 interface ProductRevealCardProps {
@@ -13,13 +14,14 @@ interface ProductRevealCardProps {
   imgAlt?: string
   description?: string
   features?: string[]
+  href?: string
   onAdd?: () => void
   onFavorite?: () => void
   enableAnimations?: boolean
   className?: string
 }
 
-// Card com revelação no hover (no toque, um toque abre e outro fecha).
+// Card com revelação no hover. Clicar abre a página da peça.
 // Adaptado do componente original: sem avaliações e sem recursos fixos de fone.
 export function ProductRevealCard({
   name = "Peça de crochê",
@@ -28,6 +30,7 @@ export function ProductRevealCard({
   imgAlt,
   description = "",
   features = [],
+  href,
   onAdd,
   onFavorite,
   enableAnimations = true,
@@ -35,10 +38,10 @@ export function ProductRevealCard({
 }: ProductRevealCardProps) {
   const [isFavorite, setIsFavorite] = useState(false)
   const [hovered, setHovered] = useState(false)
-  const [tapped, setTapped] = useState(false)
+  const router = useRouter()
   const shouldReduceMotion = useReducedMotion()
   const shouldAnimate = enableAnimations && !shouldReduceMotion
-  const revealed = hovered || tapped
+  const revealed = hovered
 
   const handleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -115,9 +118,9 @@ export function ProductRevealCard({
       variants={containerVariants}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      onPointerUp={e => {
-        // Só toque abre/fecha no celular; no computador quem manda é o mouse
-        if (e.pointerType === "touch") setTapped(!tapped)
+      onClick={() => {
+        // Clique (ou toque) na peça abre a página dela
+        if (href) router.push(href)
       }}
       className={cn(
         "relative w-full overflow-hidden rounded-2xl border border-border/50 bg-card text-card-foreground",
@@ -161,12 +164,14 @@ export function ProductRevealCard({
       {/* Revelação ao passar o mouse */}
       <motion.div
         variants={overlayVariants}
-        className="absolute inset-0 flex flex-col justify-end bg-background/95 backdrop-blur-xl"
+        aria-hidden={!revealed}
+        className="absolute inset-x-0 bottom-0 top-[45%] flex flex-col justify-end bg-background/95 backdrop-blur-xl"
       >
         <div className="space-y-4 p-5">
           <motion.div variants={contentVariants}>
             <h4 className="mb-2 font-semibold">Sobre a peça</h4>
             <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+            {href && <p className="mt-2 text-xs font-semibold text-primary">Clique para ver detalhes e encomendar</p>}
           </motion.div>
 
           {features.length > 0 && (
