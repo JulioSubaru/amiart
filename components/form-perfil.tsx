@@ -15,7 +15,7 @@ const ERROS: Record<string, string> = {
   sem_usuario: "Escolha seu usuário antes de salvar os dados.",
 }
 
-const campo = "mt-1 w-full rounded-lg border bg-background px-3 py-2 font-normal"
+const campo = "mt-1 w-full rounded-lg border bg-background px-3 py-2 text-base font-normal"
 
 // Nome, nascimento, cidade e WhatsApp: vão na mensagem da encomenda.
 export function FormPerfil({ inicial, textoBotao = "Salvar dados", onSalvo }: {

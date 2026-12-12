@@ -39,11 +39,11 @@ function Formulario() {
       <h1 className="text-2xl font-bold">Entrar</h1>
       <label className="block text-sm font-semibold">Email
         <input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)}
-          className="mt-1 w-full rounded-lg border bg-background px-3 py-2 font-normal" />
+          className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-base font-normal" />
       </label>
       <label className="block text-sm font-semibold">Senha
         <input type="password" required autoComplete="current-password" maxLength={72} value={senha} onChange={e => setSenha(e.target.value)}
-          className="mt-1 w-full rounded-lg border bg-background px-3 py-2 font-normal" />
+          className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-base font-normal" />
       </label>
       <button type="submit" disabled={enviando || !emailValido(email) || !senha}
         className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-50">
@@ -57,7 +57,7 @@ function Formulario() {
 
 export default function EntrarPage() {
   return (
-    <main className="mx-auto my-8 max-w-md rounded-2xl border bg-card p-6">
+    <main className="mx-4 my-8 max-w-md rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur sm:mx-auto">
       <Suspense fallback={<p>Carregando…</p>}>
         <Formulario />
       </Suspense>

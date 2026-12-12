@@ -86,7 +86,7 @@ function Cadastro() {
   const indice = { email: 0, usuario: 1, dados: 2, pronto: 3 } as Record<string, number>
 
   return (
-    <main className="mx-auto my-8 max-w-md rounded-2xl border bg-card p-6">
+    <main className="mx-4 my-8 max-w-md rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur sm:mx-auto">
       {etapa !== "carregando" && etapa !== "naoConfigurado" && (
         <div className="mb-5 flex gap-1.5" aria-hidden="true">
           {[0, 1, 2].map(i => (
@@ -105,12 +105,12 @@ function Cadastro() {
           <p className="text-muted-foreground">Digite seu email e escolha uma senha.</p>
           <label className="block text-sm font-semibold">Email
             <input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border bg-background px-3 py-2 font-normal" placeholder="voce@exemplo.com" />
+              className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-base font-normal" placeholder="voce@exemplo.com" />
           </label>
           <label className="block text-sm font-semibold">Senha
             <span className="mt-1 flex gap-2">
               <input type={mostrar ? "text" : "password"} required autoComplete="new-password" maxLength={72} value={senha}
-                onChange={e => setSenha(e.target.value)} className="w-full rounded-lg border bg-background px-3 py-2 font-normal" />
+                onChange={e => setSenha(e.target.value)} className="w-full rounded-lg border bg-background px-3 py-2 text-base font-normal" />
               <button type="button" onClick={() => setMostrar(!mostrar)} className="rounded-lg border px-3 text-sm">
                 {mostrar ? "Ocultar" : "Mostrar"}
               </button>
@@ -125,7 +125,7 @@ function Cadastro() {
           </ul>
           <label className="block text-sm font-semibold">Repita a senha
             <input type={mostrar ? "text" : "password"} required autoComplete="new-password" maxLength={72} value={confirma}
-              onChange={e => setConfirma(e.target.value)} className="mt-1 w-full rounded-lg border bg-background px-3 py-2 font-normal" />
+              onChange={e => setConfirma(e.target.value)} className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-base font-normal" />
           </label>
           {confirma && <p className="text-sm text-muted-foreground">{confirma === senha ? "As senhas são iguais." : "As senhas ainda não são iguais."}</p>}
           <button type="submit" disabled={!podeEmail} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-50">
@@ -143,10 +143,10 @@ function Cadastro() {
           <p className="text-muted-foreground">Ele vira o endereço do seu perfil. Depois de salvo, não pode ser trocado.</p>
           <label className="block text-sm font-semibold">Usuário
             <span className="mt-1 flex items-center overflow-hidden rounded-lg border bg-background">
-              <span className="bg-secondary px-3 py-2 text-sm font-normal text-muted-foreground">{prefixo}</span>
+              <span className="bg-secondary px-3 py-2.5 text-sm font-normal text-muted-foreground"><span className="sm:hidden">@</span><span className="hidden sm:inline">{prefixo}</span></span>
               <input required maxLength={30} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="seunome"
                 value={usuario} onChange={e => setUsuario(limparUsername(e.target.value))}
-                className="min-w-0 flex-1 bg-transparent px-3 py-2 font-normal outline-none" />
+                className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base font-normal outline-none" />
             </span>
           </label>
           <p className={`text-sm ${usuario && problema ? "text-destructive" : "text-muted-foreground"}`}>

@@ -49,7 +49,7 @@ export default function GuiaAmigurumi() {
         <p className="mt-4 text-lg text-muted-foreground">{guia.resumo}</p>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={guia.capa} alt="Amigurumi de polvo azul feito à mão pela Amiart" className="mt-8 aspect-[16/10] w-full rounded-3xl object-cover" />
+        <img src={guia.capa} alt="Amigurumi de polvo azul feito à mão pela Amiart" className="mt-8 mx-auto aspect-square w-full max-w-md rounded-3xl object-cover shadow-[0_20px_40px_-25px_rgb(120_80_160/0.5)]" />
 
         <div className="mt-10 space-y-10 leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mb-3">
           <section>

@@ -5,6 +5,7 @@
 import * as React from "react";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 // Shadcn UI Carousel Imports
@@ -218,6 +219,10 @@ export interface Service {
   description: string;
   icon: React.ElementType;
   gradient: string;
+  /** Amiart: foto de exemplo e página aberta ao clicar */
+  image?: string;
+  href?: string;
+  cta?: string;
 }
 
 // Sub-component for individual cards
@@ -234,30 +239,47 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
     },
   };
 
-  return (
-    <motion.div
-      variants={cardVariants}
-      className={cn(
-        "relative flex h-[450px] w-full flex-col justify-between overflow-hidden rounded-3xl p-8 bg-gradient-to-r",
-        service.gradient
-      )}
-    >
-      {/* Card Content */}
-      <div className="z-10 flex flex-col items-start text-left">
-        <span className="mb-8 text-sm font-mono text-foreground/50">
-          ( {service.number} )
-        </span>
-        <service.icon className="mb-auto h-12 w-12 text-foreground" />
-      </div>
-      <div className="z-10">
-        <h3 className="mb-2 text-lg font-semibold uppercase tracking-wider">
-          {service.title}
-        </h3>
-        <p className="text-sm text-foreground/70">{service.description}</p>
+  const conteudo = (
+    <>
+      <div className="z-10 flex items-start justify-between">
+        <span className="text-sm font-mono text-foreground/50">( {service.number} )</span>
+        <service.icon className="h-8 w-8 text-foreground/80" />
       </div>
 
-      {/* Subtle overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent"></div>
+      {/* Foto de exemplo */}
+      {service.image && (
+        <div className="relative z-10 mx-auto my-4 w-[72%] rotate-[-3deg] rounded-2xl bg-white p-2 pb-3 shadow-[0_16px_30px_-18px_rgb(60_40_80/0.5)] transition-transform duration-500 group-hover:rotate-0 group-hover:scale-[1.03]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={service.image} alt="" loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+        </div>
+      )}
+
+      <div className="z-10">
+        <h3 className="mb-2 text-lg font-bold uppercase tracking-wider">{service.title}</h3>
+        <p className="text-sm text-foreground/70">{service.description}</p>
+        {service.href && (
+          <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary">
+            {service.cta ?? "Ver mais"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </span>
+        )}
+      </div>
+    </>
+  );
+
+  const classes = cn(
+    "group relative flex h-[480px] w-full flex-col justify-between overflow-hidden rounded-3xl p-6 bg-gradient-to-r sm:p-7",
+    service.gradient
+  );
+
+  return (
+    <motion.div variants={cardVariants}>
+      {service.href ? (
+        <Link href={service.href} className={cn(classes, "transition-shadow hover:shadow-[0_20px_40px_-24px_rgb(60_40_80/0.5)] focus-visible:outline-2 focus-visible:outline-primary")}>
+          {conteudo}
+        </Link>
+      ) : (
+        <div className={classes}>{conteudo}</div>
+      )}
     </motion.div>
   );
 };
@@ -284,7 +306,7 @@ export const ServiceCarousel = ({ services }: { services: Service[] }) => {
         >
             <CarouselContent>
             {services.map((service, index) => (
-                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                <CarouselItem key={index} className="basis-[85%] sm:basis-1/2 lg:basis-1/3">
                 <div className="p-1">
                     <ServiceCard service={service} index={index} />
                 </div>

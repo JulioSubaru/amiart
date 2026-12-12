@@ -4,6 +4,7 @@ import { Servicos } from "@/components/servicos"
 import { Abertura } from "@/components/abertura"
 import { Homenagem } from "@/components/homenagem"
 import { Dicas } from "@/components/dicas"
+import { Colecoes } from "@/components/colecoes"
 import { buscarProdutos } from "@/lib/produtos"
 import { WHATSAPP } from "@/lib/config"
 
@@ -24,6 +25,10 @@ export default function Home() {
 
       <Suspense fallback={<p className="px-4 py-16 text-center">Carregando peças…</p>}>
         <VitrineDados />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <Colecoes />
       </Suspense>
 
       <Servicos />

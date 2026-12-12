@@ -125,7 +125,7 @@ export function ProductRevealCard({
         if (href) router.push(href)
       }}
       className={cn(
-        "relative w-full overflow-hidden rounded-2xl border border-border/50 bg-card text-card-foreground",
+        "relative w-full overflow-hidden rounded-2xl border border-white/70 bg-card text-card-foreground sm:rounded-3xl",
         "cursor-pointer shadow-lg shadow-black/5 group",
         className,
       )}
@@ -149,7 +149,7 @@ export function ProductRevealCard({
           variants={favoriteVariants}
           animate={isFavorite ? "favorite" : "rest"}
           className={cn(
-            "absolute top-4 right-4 rounded-full border border-white/20 p-2 backdrop-blur-sm",
+            "absolute top-2 right-2 rounded-full border border-white/20 p-2 backdrop-blur-sm sm:top-4 sm:right-4",
             isFavorite ? "bg-red-500 text-white" : "bg-white/20 text-white hover:bg-white/30",
           )}
         >
@@ -158,9 +158,9 @@ export function ProductRevealCard({
       </div>
 
       {/* Conteúdo sempre visível */}
-      <div className="space-y-2 p-5">
-        <h3 className="text-lg leading-tight font-bold tracking-tight">{name}</h3>
-        <span className="text-xl font-bold text-primary">{price}</span>
+      <div className="space-y-1 p-3 sm:space-y-2 sm:p-5">
+        <h3 className="line-clamp-2 text-sm leading-tight font-bold tracking-tight sm:text-lg">{name}</h3>
+        <span className="block text-sm font-bold text-primary sm:text-xl">{price}</span>
       </div>
 
       {/* Revelação ao passar o mouse */}

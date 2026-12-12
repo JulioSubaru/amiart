@@ -19,9 +19,16 @@ export function ContaMenu() {
   const router = useRouter()
   const [aberto, setAberto] = useState(false)
   const [natal, setNatal] = useState(false)
+  const [admin, setAdmin] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
 
   useEffect(() => setNatal(epocaDeNatal()), [])
+
+  // Mostra o link do painel só para a conta do ateliê
+  useEffect(() => {
+    if (conta.estado !== "logado" || !supabase) { setAdmin(false); return }
+    supabase.rpc("eh_admin").then(({ data, error }) => setAdmin(!error && data === true))
+  }, [conta.estado])
 
   useEffect(() => {
     if (!aberto) return
@@ -42,7 +49,9 @@ export function ContaMenu() {
   }
 
   const perfil = conta.perfil
-  const nome = perfil?.nome?.split(" ")[0] ?? perfil?.username ?? "Conta"
+  // Primeiro nome com inicial maiúscula (ex.: "maria clara" → "Maria")
+  const primeiro = perfil?.nome?.trim().split(/\s+/)[0]
+  const nome = primeiro ? primeiro.charAt(0).toLocaleUpperCase("pt-BR") + primeiro.slice(1) : (perfil?.username ?? "Minha conta")
   const inicial = (perfil?.nome ?? perfil?.username ?? "?").charAt(0).toUpperCase()
 
   async function sair() {
@@ -76,6 +85,11 @@ export function ContaMenu() {
           <Link role="menuitem" href="/perfil" onClick={() => setAberto(false)} className="mt-1 block rounded-lg px-3 py-2 text-sm hover:bg-muted">
             Meus dados
           </Link>
+          {admin && (
+            <Link role="menuitem" href="/admin" onClick={() => setAberto(false)} className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-muted">
+              Organizar coleções
+            </Link>
+          )}
           <button role="menuitem" type="button" onClick={sair} className="block w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-muted">
             Sair
           </button>
