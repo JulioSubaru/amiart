@@ -23,23 +23,15 @@
     <div id="conteudo" hidden>
       <ul class="itens" id="itens"></ul>
       <p class="total">Total: <strong id="total">R$ 0,00</strong></p>
-      <p class="dica">O valor final é conferido no servidor na hora de fazer o pedido.</p>
-      <button class="botao" type="button" id="btnFinalizar">Finalizar pedido</button>
+      <p class="dica">Você confirma os detalhes e o pagamento direto com a Amiart, pelo WhatsApp.</p>
+      <a class="botao whatsapp" href="/encomendar.html" id="btnFinalizar">Encomendar pelo WhatsApp</a>
       <p class="mensagem" id="msg" aria-live="polite"></p>
     </div>
 
-    <div id="confirmado" hidden>
-      <h2>Pedido recebido</h2>
-      <p>Número: <strong id="pedidoId"></strong></p>
-      <p>Total: <strong id="pedidoTotal"></strong></p>
-      <p class="dica">Pedido aguardando pagamento. Você acompanha o status na sua conta.</p>
-      <a class="botao" href="/">Voltar à loja</a>
-    </div>
   </main>
 
   <script src="/js/config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/js/seguranca.js"></script>
   <script src="/js/loja.js"></script>
   <script src="/js/carrinho.js"></script>
 </body>

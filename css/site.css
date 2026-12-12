@@ -126,3 +126,9 @@ form .botao { width: 100%; margin-top: 8px; }
   .item-carrinho img { width: 64px; height: 64px; }
   .item-carrinho input, .item-carrinho .mostrar { grid-column: 2; justify-self: start; }
 }
+
+.botao.whatsapp { background: #25d366; color: #fff; }
+.campo textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; border: 1px solid var(--borda); border-radius: 10px; background: #fff; color: var(--texto); }
+.resumo { list-style: none; padding: 0; margin: 0 0 12px; }
+.resumo li { padding: 6px 0; border-bottom: 1px solid var(--borda); }
+form .botao.whatsapp { display: block; margin-top: 12px; }

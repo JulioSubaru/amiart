@@ -10,9 +10,10 @@ Site estático (HTML/CSS/JS) com cadastro e login pelo Supabase, publicado na Ve
 - `js/config.js`: URL e chave **anon** do Supabase
 - `js/seguranca.js`: regras de senha, usuário e mensagens de erro (mesmas do 4SHO)
 - `supabase/schema.sql`: contas, usuários e regras do servidor
-- `supabase/loja.sql`: produtos, pedidos e a função que calcula o total no servidor
+- `supabase/loja.sql`: catálogo de peças (produtos)
 - `js/loja.js`: vitrine e carrinho (no navegador)
-- `carrinho.html`: carrinho e finalização do pedido
+- `carrinho.html`: carrinho
+- `encomendar.html`: monta a encomenda e abre o WhatsApp com a mensagem pronta
 - `vercel.json`: cabeçalhos de segurança (CSP, HSTS, anti-iframe)
 
 ## 1. Supabase
@@ -39,20 +40,20 @@ Depois, em **Supabase > Authentication > URL Configuration**, coloque o domínio
 
 ## 3. Ajustes antes de publicar
 
-- `index.html`: troque `SEUNUMERO` em `js/contato.js` pelo WhatsApp.
+- `js/config.js`: troque `SEUNUMERO` pelo WhatsApp (DDI + DDD, só números, ex.: 5511999999999).
 - Peças e preços: **Table Editor > produtos**. Preço em centavos (ex.: 8990 = R$ 89,90). Produto com preço vazio aparece como "Preço a definir" e não pode ser comprado. Fotos: `img/produtos/`, com o caminho na coluna `imagem`.
 - Textos: edite `index.html`.
 - Domínio próprio: Vercel > Settings > Domains.
 
-## Pagamento
+## Vendas
 
-O pedido é criado com status `aguardando_pagamento`. O site ainda não cobra: falta escolher como receber (Pix, Mercado Pago, Stripe ou outro). Quando decidir, o pagamento entra depois da função `criar_pedido`.
+A compra é por encomenda: a pessoa escolhe as peças no carrinho, preenche nome e observações, e o WhatsApp abre com o pedido pronto. Pagamento e entrega são combinados no WhatsApp. Não há pedidos salvos no banco.
 
 ## Segurança (resumo)
 
 - Senha: 8 a 72 caracteres, com maiúscula, minúscula, número e símbolo.
 - Usuário: 3 a 30 caracteres (letras, números, `.` e `_`), sem nomes reservados, escolhido uma vez só.
 - Banco: RLS ligado; ninguém escreve direto nas tabelas; `escolher_username` limita 10 tentativas por hora.
-- Pedido: o preço vem do banco, não do navegador. `criar_pedido` confere produto ativo, preço, estoque e quantidade (1 a 50), e limita 20 pedidos por hora.
+- Peças e preços vêm do banco (leitura pública, só produtos ativos). Ninguém altera o catálogo pelo site.
 - Mensagens de erro genéricas, para não revelar se um email já tem conta.
 - Cabeçalhos: CSP, HSTS, `X-Frame-Options: DENY`.

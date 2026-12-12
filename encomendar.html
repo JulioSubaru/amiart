@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Encomendar — Amiart</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/img/logo.png">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="/" aria-label="Amiart, início"><img src="/img/logo.png" alt="Amiart" class="logo"></a>
+    <nav><a href="/#pecas">Voltar às peças</a></nav>
+    <a class="carrinho-link" href="/carrinho.html">Carrinho (<span id="contCarrinho">0</span>)</a>
+  </header>
+
+  <main class="bloco carrinho">
+    <h1>Encomendar pelo WhatsApp</h1>
+    <p id="vazio" hidden>Seu carrinho está vazio. <a href="/#pecas">Escolher peças</a></p>
+
+    <div id="conteudo" hidden>
+      <ul class="resumo" id="resumo"></ul>
+      <p class="total">Total estimado: <strong id="total">R$ 0,00</strong></p>
+      <p class="dica" id="aviso" hidden>Algumas peças estão com preço a combinar. Esse valor não entra no total.</p>
+
+      <form id="formEncomenda" novalidate>
+        <label class="campo">Seu nome
+          <input name="nome" maxlength="60" autocomplete="name" placeholder="Como devo te chamar?">
+        </label>
+        <label class="campo">Observações (cor, tamanho, prazo…)
+          <textarea name="obs" maxlength="500" rows="3"></textarea>
+        </label>
+        <a class="botao whatsapp" id="btnWhatsapp" href="#" target="_blank" rel="noopener">Enviar encomenda pelo WhatsApp</a>
+      </form>
+      <p class="dica">Ao clicar, o WhatsApp abre com o pedido pronto. É só enviar.</p>
+    </div>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/seguranca.js"></script>
+  <script src="/js/loja.js"></script>
+  <script src="/js/encomendar.js"></script>
+</body>
+</html>

@@ -1,18 +1,7 @@
 // Página do carrinho: mostra os itens, ajusta quantidades e cria o pedido no servidor.
 (function () {
   const L = window.Loja;
-  const S = window.Seguranca;
   const $ = id => document.getElementById(id);
-
-  const MENSAGENS = {
-    nao_logado: 'Entre na sua conta para finalizar o pedido.',
-    carrinho_invalido: 'Seu carrinho está vazio ou inválido.',
-    quantidade_invalida: 'Alguma quantidade não é permitida (de 1 a 50).',
-    produto_indisponivel: 'Alguma peça não está mais disponível. Retire-a do carrinho.',
-    preco_a_definir: 'Uma das peças ainda está sem preço.',
-    sem_estoque: 'Estoque insuficiente para uma das peças.',
-    muitos_pedidos: 'Muitos pedidos nesta hora. Tente mais tarde.',
-  };
 
   let produtosPorId = {};
 
@@ -86,38 +75,6 @@
     }
     renderItens();
   }
-
-  $('btnFinalizar').addEventListener('click', async () => {
-    if (!L.configurado) return;
-    const btn = $('btnFinalizar');
-    btn.disabled = true;
-    dizer('Criando pedido…', false);
-
-    const {data: sessao} = await L.db.auth.getSession();
-    if (!sessao?.session) {
-      location.href = '/entrar.html?voltar=carrinho.html';
-      return;
-    }
-
-    const itens = Object.entries(L.lerCarrinho()).map(([produto_id, quantidade]) => ({
-      produto_id: Number(produto_id), quantidade,
-    }));
-    const {data, error} = await L.db.rpc('criar_pedido', {p_itens: itens});
-    btn.disabled = false;
-    if (error) { dizer(S.erroAuth(error)); return; }
-    if (!data?.ok) {
-      const extra = data?.produto ? ` (${data.produto})` : '';
-      dizer((MENSAGENS[data?.erro] || 'Não foi possível criar o pedido.') + extra);
-      return;
-    }
-
-    L.gravarCarrinho({});
-    $('conteudo').hidden = true;
-    $('vazio').hidden = true;
-    $('pedidoId').textContent = data.pedido_id;
-    $('pedidoTotal').textContent = L.reais(data.total_centavos);
-    $('confirmado').hidden = false;
-  });
 
   carregar().catch(() => dizer('Não foi possível carregar o carrinho. Tente de novo.'));
 })();
