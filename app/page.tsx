@@ -1,9 +1,9 @@
 import { Suspense } from "react"
 import { Vitrine } from "@/components/vitrine"
+import { Historia } from "@/components/historia"
+import { Servicos } from "@/components/servicos"
 import { buscarProdutos } from "@/lib/produtos"
 import { WHATSAPP } from "@/lib/config"
-
-const HISTORIA = [1, 2, 3, 4, 5, 6].map(n => `/img/historia/amiart_0${n}.webp`)
 
 // Dados das peças carregam em streaming (Suspense), sem travar a página
 async function VitrineDados() {
@@ -29,15 +29,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="historia" className="mx-auto max-w-6xl px-5 py-16">
-        <h2 className="mb-8 text-center text-3xl font-semibold">Como surgiu a Amiart</h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          {HISTORIA.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt={`Como surgiu a Amiart, slide ${i + 1} de 6`} loading="lazy" className="rounded-2xl border" />
-          ))}
-        </div>
+      <section id="historia">
+        <Historia />
       </section>
+
+      <Servicos />
 
       <Suspense fallback={<p className="bg-muted px-4 py-16 text-center">Carregando peças…</p>}>
         <VitrineDados />
