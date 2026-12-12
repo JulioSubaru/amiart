@@ -12,18 +12,18 @@ export type ProductItem = {
   price: number | null // em centavos
   soldOut?: boolean
   href?: string
+  whatsappHref?: string
   features?: string[]
 }
 
 type ProductProps = {
   products: ProductItem[]
-  onAdd?: (id: number) => void
 }
 
 const brl = (centavos: number) =>
   (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
 
-const ProductList = ({ products, onAdd }: ProductProps) => {
+const ProductList = ({ products }: ProductProps) => {
   return (
     <section className="bg-muted py-8 sm:py-12" id="pecas">
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
@@ -43,7 +43,7 @@ const ProductList = ({ products, onAdd }: ProductProps) => {
               features={product.features}
               price={product.soldOut ? "Esgotado" : product.price == null ? "Preço a combinar" : brl(product.price)}
               href={product.href}
-              onAdd={() => onAdd?.(product.id)}
+              whatsappHref={product.whatsappHref}
             />
           ))}
         </div>

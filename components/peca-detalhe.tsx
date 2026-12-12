@@ -2,19 +2,17 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, MessageCircle, ShoppingCart } from "lucide-react"
+import { ArrowLeft, MessageCircle } from "lucide-react"
 import { supabase } from "@/lib/supabase"
-import { adicionar, reais } from "@/lib/carrinho"
-import { WHATSAPP } from "@/lib/config"
+import { linkEncomenda, reais } from "@/lib/encomenda"
 import type { ProdutoRow } from "@/lib/produtos"
 
-// Página de uma peça: foto, descrição, preço, carrinho e encomenda direta pelo WhatsApp.
+// Página de uma peça: foto, descrição, preço e encomenda direta pelo WhatsApp.
 export function PecaDetalhe({ id }: { id: string }) {
   const [peca, setPeca] = useState<ProdutoRow | null>(null)
   const [estado, setEstado] = useState<"carregando" | "ok" | "nao_encontrada">("carregando")
   const [quantidade, setQuantidade] = useState(1)
   const [obs, setObs] = useState("")
-  const [aviso, setAviso] = useState("")
 
   useEffect(() => {
     const num = Number(id)
@@ -42,19 +40,7 @@ export function PecaDetalhe({ id }: { id: string }) {
 
   const esgotada = peca.estoque === 0
   const preco = peca.preco_centavos == null ? "Preço a combinar" : reais(peca.preco_centavos)
-  const linhas = [
-    "Olá! Quero encomendar:",
-    "",
-    `- ${quantidade}x ${peca.nome}` + (peca.preco_centavos == null ? " (preço a combinar)" : ` (${reais(peca.preco_centavos)} cada)`),
-  ]
-  if (obs.trim()) linhas.push("", `Observações: ${obs.trim()}`)
-  const whatsapp = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}` : ""
-
-  function noCarrinho() {
-    adicionar(peca!.id, quantidade)
-    setAviso("Adicionado ao carrinho.")
-    setTimeout(() => setAviso(""), 2500)
-  }
+  const whatsapp = esgotada ? "" : linkEncomenda(peca.nome, peca.preco_centavos, quantidade, obs)
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-10">
@@ -83,21 +69,14 @@ export function PecaDetalhe({ id }: { id: string }) {
               className="mt-1 w-full rounded-lg border bg-background px-3 py-2 font-normal" />
           </label>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
-            {whatsapp ? (
-              <a href={whatsapp} target="_blank" rel="noopener"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#25d366] px-6 py-3 font-bold text-white">
-                <MessageCircle className="h-5 w-5" /> Encomendar pelo WhatsApp
-              </a>
-            ) : (
-              <p className="text-sm text-muted-foreground">WhatsApp ainda não configurado.</p>
-            )}
-            <button type="button" onClick={noCarrinho} disabled={esgotada}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-primary px-6 py-3 font-bold disabled:opacity-50">
-              <ShoppingCart className="h-5 w-5" /> Adicionar ao carrinho
-            </button>
-          </div>
-          <p role="status" aria-live="polite" className="min-h-5 text-sm text-primary">{aviso}</p>
+          {whatsapp ? (
+            <a href={whatsapp} target="_blank" rel="noopener"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#25d366] px-6 py-3 font-bold text-white">
+              <MessageCircle className="h-5 w-5" /> Encomendar pelo WhatsApp
+            </a>
+          ) : (
+            <p className="text-sm text-muted-foreground">{esgotada ? "Peça esgotada no momento." : "WhatsApp ainda não configurado."}</p>
+          )}
         </div>
       </div>
     </main>

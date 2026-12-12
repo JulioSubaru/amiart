@@ -8,7 +8,7 @@ const services: Service[] = [
   {
     number: "001",
     title: "Peças prontas",
-    description: "Amigurumis feitos à mão, prontos para levar. Veja a vitrine e adicione ao carrinho.",
+    description: "Amigurumis feitos à mão, prontos para levar. Veja as peças e encomende pelo WhatsApp.",
     icon: Gift,
     gradient: "from-sky-100 to-sky-200",
   },

@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion"
 import { buttonVariants } from "@/components/ui/button"
-import { ShoppingCart, Heart } from "lucide-react"
+import { MessageCircle, Heart } from "lucide-react"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
@@ -15,7 +15,7 @@ interface ProductRevealCardProps {
   description?: string
   features?: string[]
   href?: string
-  onAdd?: () => void
+  whatsappHref?: string
   onFavorite?: () => void
   enableAnimations?: boolean
   className?: string
@@ -31,7 +31,7 @@ export function ProductRevealCard({
   description = "",
   features = [],
   href,
-  onAdd,
+  whatsappHref,
   onFavorite,
   enableAnimations = true,
   className,
@@ -185,24 +185,25 @@ export function ProductRevealCard({
           )}
 
           <motion.div variants={contentVariants} className="space-y-3">
-            <motion.button
-              type="button"
-              onClick={e => {
-                e.stopPropagation()
-                onAdd?.()
-              }}
-              variants={buttonMotion}
-              initial="rest"
-              whileHover="hover"
-              whileTap="tap"
-              className={cn(
-                buttonVariants({ variant: "default" }),
-                "h-11 w-full font-medium shadow-lg shadow-primary/25",
-              )}
-            >
-              <ShoppingCart className="mr-2 h-4 w-4" />
-              Adicionar ao carrinho
-            </motion.button>
+            {whatsappHref && (
+              <motion.a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener"
+                onClick={e => e.stopPropagation()}
+                variants={buttonMotion}
+                initial="rest"
+                whileHover="hover"
+                whileTap="tap"
+                className={cn(
+                  buttonVariants({ variant: "default" }),
+                  "h-11 w-full bg-[#25d366] font-medium text-white shadow-lg hover:bg-[#1ebe5a]",
+                )}
+              >
+                <MessageCircle className="mr-2 h-4 w-4" />
+                Encomendar pelo WhatsApp
+              </motion.a>
+            )}
           </motion.div>
         </div>
       </motion.div>

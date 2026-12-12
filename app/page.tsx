@@ -1,6 +1,5 @@
 import { Suspense } from "react"
 import { Vitrine } from "@/components/vitrine"
-import { Historia } from "@/components/historia"
 import { Servicos } from "@/components/servicos"
 import { buscarProdutos } from "@/lib/produtos"
 import { WHATSAPP } from "@/lib/config"
@@ -18,24 +17,9 @@ export default function Home() {
 
   return (
     <main>
-      <section className="bg-gradient-to-b from-sky-100 to-background px-5 py-12 text-center">
-        <h1 className="mx-auto max-w-3xl text-4xl font-bold sm:text-5xl">
-          Amigurumis feitos à mão, um ponto de cada vez.
-        </h1>
-        <p className="mt-4 text-lg">Bonecos e bichinhos de crochê feitos com carinho no ateliê Amiart.</p>
-        <div className="mt-8 flex justify-center gap-3">
-          <a href="#pecas" className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Ver peças</a>
-          <a href="/cadastro" className="rounded-full border-2 border-primary px-6 py-3 font-bold">Criar conta</a>
-        </div>
-      </section>
-
       <Suspense fallback={<p className="bg-muted px-4 py-16 text-center">Carregando peças…</p>}>
         <VitrineDados />
       </Suspense>
-
-      <section id="historia">
-        <Historia />
-      </section>
 
       <Servicos />
 
