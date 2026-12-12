@@ -35,7 +35,7 @@ const DICAS = [
 export default function GuiaAmigurumi() {
   return (
     <main className="px-5 py-10">
-      <article className="mx-auto max-w-3xl rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur sm:p-12">
+      <article className="mx-auto max-w-3xl rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] sm:p-12">
         <Link href="/#dicas" className="inline-flex items-center gap-2 text-sm font-semibold hover:text-primary">
           <ArrowLeft className="h-4 w-4" /> Voltar
         </Link>

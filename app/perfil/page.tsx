@@ -7,7 +7,7 @@ import { useConta } from "@/lib/conta"
 export default function PerfilPage() {
   const conta = useConta()
   return (
-    <main className="mx-4 my-8 max-w-md rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur sm:mx-auto">
+    <main className="mx-4 my-8 max-w-md rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] sm:mx-auto">
       {conta.estado === "carregando" && <p role="status">Carregando…</p>}
       {conta.estado === "deslogado" && (
         <div className="space-y-3">

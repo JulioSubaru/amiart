@@ -134,7 +134,7 @@ export function PedidoPersonalizado() {
             </div>
           </div>
 
-          <section className="rounded-[2rem] border border-white/70 bg-white/80 p-5 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur sm:p-8">
+          <section className="rounded-[2rem] border border-white/70 bg-white/80 p-5 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] sm:p-8">
             <h2 className="mb-4 text-xl font-bold">Seu pedido</h2>
             <PortaoConta voltar="/encomenda-personalizada">
               {ctx => (

@@ -13,7 +13,7 @@ export function Dicas() {
         <h2 className="mt-1 text-3xl font-bold sm:text-4xl">Aprenda com a Amiart</h2>
 
         <Link href={guia.href}
-          className="group mt-8 grid overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur transition-transform duration-300 hover:-translate-y-1 md:grid-cols-[2fr_3fr]">
+          className="group mt-8 grid overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] transition-transform duration-300 hover:-translate-y-1 md:grid-cols-[2fr_3fr]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={guia.capa} alt="Amigurumi de polvo azul feito à mão" loading="lazy"
             className="aspect-[4/3] h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 md:aspect-auto" />

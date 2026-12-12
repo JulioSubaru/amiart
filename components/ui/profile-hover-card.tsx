@@ -85,7 +85,7 @@ export function ProfileHoverCard({
       whileHover="hover"
       variants={containerVariants}
       className={cn(
-        "group relative h-96 w-80 overflow-hidden rounded-[24px] border border-[#d8d3c7] text-[#171717] shadow-[inset_0_7px_14px_rgba(255,255,255,0.18),0_18px_34px_-16px_rgba(55,47,36,0.35)] backdrop-blur-sm",
+        "group relative h-96 w-80 overflow-hidden rounded-[24px] border border-[#d8d3c7] text-[#171717] shadow-[inset_0_7px_14px_rgba(255,255,255,0.18),0_18px_34px_-16px_rgba(55,47,36,0.35)]",
         className,
       )}
     >

@@ -135,6 +135,10 @@ export function ProductRevealCard({
         <motion.img
           src={image}
           alt={imgAlt ?? name}
+          loading="lazy"
+          decoding="async"
+          width={640}
+          height={640}
           className="aspect-square w-full object-cover"
           variants={imageVariants}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}

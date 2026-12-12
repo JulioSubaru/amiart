@@ -57,7 +57,7 @@ function Formulario() {
 
 export default function EntrarPage() {
   return (
-    <main className="mx-4 my-8 max-w-md rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur sm:mx-auto">
+    <main className="mx-4 my-8 max-w-md rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] sm:mx-auto">
       <Suspense fallback={<p>Carregando…</p>}>
         <Formulario />
       </Suspense>

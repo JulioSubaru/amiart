@@ -23,7 +23,7 @@ async function Carregar({ params }: { params: Promise<{ slug: string }> }) {
         descricao={colecao.descricao || undefined} sectionId="colecao" />
       <div className="mx-auto max-w-3xl px-4 pb-16">
         <Link href="/encomenda-personalizada"
-          className="flex items-center gap-4 rounded-[2rem] border border-white/70 bg-white/75 p-5 shadow-sm backdrop-blur transition hover:-translate-y-0.5">
+          className="flex items-center gap-4 rounded-[2rem] border border-white/70 bg-white/75 p-5 shadow-sm transition hover:-translate-y-0.5">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--pastel-rosa)]"><Sparkles className="h-5 w-5" /></span>
           <span>
             <b className="block">Não achou o que queria?</b>

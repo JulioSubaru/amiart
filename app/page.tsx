@@ -36,7 +36,7 @@ export default function Home() {
       <Dicas />
 
       <section id="contato" className="px-5 py-16">
-        <div className="mx-auto max-w-2xl rounded-[2rem] border border-white/70 bg-white/70 px-6 py-12 text-center shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur">
+        <div className="mx-auto max-w-2xl rounded-[2rem] border border-white/70 bg-white/70 px-6 py-12 text-center shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)]">
         <h2 className="text-3xl font-semibold">Encomendas e contato</h2>
         <p className="mt-2">Quer uma peça personalizada? Fale com a gente.</p>
         <a href={whatsapp} className="mt-6 inline-block rounded-full bg-[#25d366] px-6 py-3 font-bold text-white">

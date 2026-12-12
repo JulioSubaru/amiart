@@ -2480,6 +2480,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 /* Paper grain over the card and the artwork: the collage texture without images. */
 .lm-grain::after {
+  /* Amiart: desligado. Com o fundo transparente, o mix-blend sobre o fundo animado repintava a cada quadro e travava no celular */
+  display: none;
   content: '';
   position: absolute;
   inset: 0;

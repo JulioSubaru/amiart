@@ -149,7 +149,7 @@ function Painel() {
       </aside>
 
       {/* Edição */}
-      <section className="space-y-6 rounded-[2rem] border border-white/70 bg-white/80 p-5 backdrop-blur sm:p-8">
+      <section className="space-y-6 rounded-[2rem] border border-white/70 bg-white/80 p-5 sm:p-8">
         <form onSubmit={salvar} className="space-y-4">
           <h2 className="text-xl font-bold">{atual ? `Editar: ${atual.nome}` : "Nova coleção"}</h2>
           <div className="grid gap-4 sm:grid-cols-2">

@@ -103,7 +103,7 @@ export function PecaDetalhe({ id }: { id: string }) {
           <p className="text-muted-foreground">{peca.descricao}</p>
           <p className="text-sm text-muted-foreground">Feito à mão em crochê. Cores e detalhes podem ser combinados na encomenda.</p>
 
-          <section id="encomendar" className="scroll-mt-24 space-y-4 rounded-3xl border border-white/70 bg-white/80 p-5 shadow-sm backdrop-blur">
+          <section id="encomendar" className="scroll-mt-24 space-y-4 rounded-3xl border border-white/70 bg-white/80 p-5 shadow-sm">
             <h2 className="text-xl font-bold">Encomendar</h2>
 
             {esgotada && <p className="text-sm text-muted-foreground">Peça esgotada no momento.</p>}

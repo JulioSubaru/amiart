@@ -17,7 +17,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={nunito.variable}>
       <body className="min-h-screen font-sans">
         {/* Fundo fixo (o conteúdo rola por cima) */}
-        <div aria-hidden="true" className="fundo-fofo pointer-events-none fixed inset-0 -z-10" />
+        <div aria-hidden="true" className="fundo-fofo">
+          <div className="fundo-manchas" />
+          <div className="fundo-pontos" />
+        </div>
         <SiteHeader />
         {children}
         <Notificacoes />

@@ -86,7 +86,7 @@ function Cadastro() {
   const indice = { email: 0, usuario: 1, dados: 2, pronto: 3 } as Record<string, number>
 
   return (
-    <main className="mx-4 my-8 max-w-md rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] backdrop-blur sm:mx-auto">
+    <main className="mx-4 my-8 max-w-md rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_50px_-30px_rgb(120_80_160/0.35)] sm:mx-auto">
       {etapa !== "carregando" && etapa !== "naoConfigurado" && (
         <div className="mb-5 flex gap-1.5" aria-hidden="true">
           {[0, 1, 2].map(i => (
