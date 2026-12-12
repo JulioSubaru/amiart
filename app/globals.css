@@ -2,25 +2,32 @@
 
 /* Tema shadcn (neutro) com azul da marca Amiart como primária */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.2 0.02 250);
+  --radius: 0.875rem;
+  /* Tons pastel: creme rosado, azul bebê, lilás, menta e pêssego */
+  --background: oklch(0.985 0.012 350);
+  --foreground: oklch(0.3 0.04 285);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 250);
+  --card-foreground: oklch(0.3 0.04 285);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 250);
-  --primary: oklch(0.63 0.14 240);
+  --popover-foreground: oklch(0.3 0.04 285);
+  --primary: oklch(0.62 0.12 250);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.96 0.01 240);
-  --secondary-foreground: oklch(0.25 0.04 250);
-  --muted: oklch(0.97 0.01 240);
-  --muted-foreground: oklch(0.5 0.03 250);
-  --accent: oklch(0.96 0.02 240);
-  --accent-foreground: oklch(0.25 0.04 250);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.9 0.02 240);
-  --input: oklch(0.9 0.02 240);
-  --ring: oklch(0.63 0.14 240);
+  --secondary: oklch(0.94 0.04 350);
+  --secondary-foreground: oklch(0.35 0.06 350);
+  --muted: oklch(0.96 0.02 300);
+  --muted-foreground: oklch(0.5 0.04 290);
+  --accent: oklch(0.95 0.04 165);
+  --accent-foreground: oklch(0.32 0.05 165);
+  --destructive: oklch(0.58 0.2 20);
+  --border: oklch(0.91 0.03 310);
+  --input: oklch(0.9 0.03 310);
+  --ring: oklch(0.62 0.12 250);
+
+  --pastel-rosa: oklch(0.9 0.06 355);
+  --pastel-lilas: oklch(0.9 0.06 300);
+  --pastel-azul: oklch(0.91 0.05 235);
+  --pastel-menta: oklch(0.93 0.05 165);
+  --pastel-pessego: oklch(0.93 0.05 60);
 }
 
 /* Curvas de animação usadas pelos componentes Keyframery (campo de fotos) */
@@ -53,7 +60,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-4xl: 2rem;
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
 }
 
 @layer base {
@@ -67,4 +74,23 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+}
+
+/* Fundo fixo do site: fica parado enquanto o conteúdo rola por cima */
+.fundo-fofo {
+  background:
+    radial-gradient(38rem 30rem at 8% 12%, color-mix(in oklab, var(--pastel-rosa) 70%, transparent), transparent 70%),
+    radial-gradient(34rem 28rem at 92% 22%, color-mix(in oklab, var(--pastel-azul) 80%, transparent), transparent 70%),
+    radial-gradient(36rem 30rem at 85% 88%, color-mix(in oklab, var(--pastel-menta) 75%, transparent), transparent 70%),
+    radial-gradient(30rem 26rem at 12% 85%, color-mix(in oklab, var(--pastel-lilas) 75%, transparent), transparent 70%),
+    radial-gradient(28rem 22rem at 50% 50%, color-mix(in oklab, var(--pastel-pessego) 60%, transparent), transparent 70%),
+    var(--background);
+}
+.fundo-fofo::after {
+  /* bolinhas suaves, como pontinhos de crochê */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 9%, transparent) 1.2px, transparent 1.6px);
+  background-size: 26px 26px;
 }

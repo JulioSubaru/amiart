@@ -6,7 +6,7 @@ import type { ProdutoRow } from "@/lib/produtos"
 export function Vitrine({ produtos, erro }: { produtos: ProdutoRow[]; erro: boolean }) {
   if (erro) {
     return (
-      <section id="pecas" className="bg-muted px-4 py-16 text-center">
+      <section id="pecas" className="px-4 py-16 text-center">
         <p>Não foi possível carregar as peças agora. Tente de novo em instantes.</p>
       </section>
     )

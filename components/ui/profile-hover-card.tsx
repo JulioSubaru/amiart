@@ -93,21 +93,19 @@ export function ProfileHoverCard({
       <motion.img
         src={image}
         alt={imageAlt ?? name}
-        className="absolute inset-0 w-full h-full object-cover object-[center_15%]"
+        className="absolute inset-0 w-full h-full object-cover object-[center_30%]"
         variants={imageVariants}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
       />
 
-      {/* Smooth Blur Overlay - Multiple layers for seamless fade */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/20 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-background/90 via-background/40 to-transparent backdrop-blur-[1px]" />
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background/85 via-background/40 to-transparent backdrop-blur-sm" />
+      {/* Amiart: só um degradê curto na base, para a foto ficar bem visível */}
+      <div className="absolute bottom-0 left-0 right-0 h-[46%] bg-gradient-to-t from-card via-card/80 to-transparent" />
 
       {/* Content */}
-      <motion.div variants={contentVariants} initial="hidden" animate="visible" className="absolute bottom-0 left-0 right-0 space-y-2.5 bg-gradient-to-t from-background from-70% via-background/90 to-transparent p-5 pt-12">
+      <motion.div variants={contentVariants} initial="hidden" animate="visible" className="absolute bottom-0 left-0 right-0 space-y-2 p-4">
         {/* Name and Verification */}
         <motion.div variants={itemVariants} className="flex items-center gap-2">
-          <motion.h2 className="text-2xl font-bold text-foreground" aria-label={name}
+          <motion.h2 className="text-2xl font-bold text-foreground [text-shadow:0_1px_8px_rgb(255_255_255/0.8)]" aria-label={name}
             variants={{ visible: { transition: { staggerChildren: 0.02 } } }}>
             {name.split("").map((letter, index) => (
               <motion.span key={index} variants={letterVariants} className="inline-block" aria-hidden="true">
@@ -127,7 +125,7 @@ export function ProfileHoverCard({
         </motion.div>
 
         {/* Description */}
-        <motion.p variants={itemVariants} className="text-foreground/80 text-sm leading-relaxed">
+        <motion.p variants={itemVariants} className="text-foreground/85 text-[13px] leading-snug">
           {description}
         </motion.p>
 
@@ -144,7 +142,7 @@ export function ProfileHoverCard({
 
         {/* Follow Button */}
         {buttonHref ? (
-          <BjorkButton variants={itemVariants} href={buttonHref} target="_blank" rel="noopener noreferrer" variant="accent" size="lg" className="w-full">
+          <BjorkButton variants={itemVariants} href={buttonHref} target="_blank" rel="noopener noreferrer" variant="accent" className="w-full">
             {buttonLabel ?? "Follow +"}
           </BjorkButton>
         ) : (

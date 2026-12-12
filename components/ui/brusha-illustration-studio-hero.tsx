@@ -2384,11 +2384,11 @@ const HeroSection = () => {
 const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the component */
 [data-slot='brusha'],
 .lm-card {
-  --color-lm-card: #f8f6f1;
-  --color-lm-ink: #121212;
+  --color-lm-card: transparent; /* Amiart: deixa ver o fundo fixo do site */
+  --color-lm-ink: oklch(0.3 0.04 285);
   --color-lm-body: #4a4a48;
-  --color-lm-primary: oklch(0.6 0.14 240);
-  --color-lm-primary-deep: oklch(0.52 0.14 240);
+  --color-lm-primary: oklch(0.62 0.12 250);
+  --color-lm-primary-deep: oklch(0.55 0.12 250);
 
   --font-lm-display: var(--font-archivo, 'Archivo'), 'Arial Black', ui-sans-serif, system-ui, sans-serif;
   --font-lm-sans: var(--font-figtree, 'Figtree'), ui-sans-serif, system-ui, sans-serif;

@@ -26,16 +26,16 @@ export function Homenagem() {
         }
 
   return (
-    <section id="homenagem" aria-labelledby="homenagem-titulo" className="relative overflow-hidden bg-[#f8f6f1] px-5 py-20 sm:py-28">
+    <section id="homenagem" aria-labelledby="homenagem-titulo" className="relative overflow-hidden rounded-t-[2.5rem] bg-[oklch(0.975_0.02_60)] px-5 py-20 shadow-[0_-20px_50px_-30px_rgb(120_80_120/0.25)] sm:rounded-t-[4rem] sm:py-28">
       {/* Fio de lã decorativo atravessando a seção */}
-      <svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-10 h-40 w-full text-primary/25">
+      <svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-10 h-40 w-full text-[oklch(0.8_0.07_355)]">
         <path d="M-20 120 C 180 20, 320 200, 520 110 S 860 10, 1000 120 S 1180 160, 1220 80" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 10" />
       </svg>
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         {/* Foto em forma de polaroid, com fita e legenda */}
         <motion.figure {...surgir()} className="relative mx-auto w-full max-w-md">
-          <div aria-hidden="true" className="absolute -inset-4 -rotate-6 rounded-[28px] bg-primary/15" />
+          <div aria-hidden="true" className="absolute -inset-4 -rotate-6 rounded-[28px] bg-[var(--pastel-rosa)]" />
           <div className="relative rotate-2 rounded-[6px] bg-white p-3 pb-16 shadow-[0_30px_60px_-30px_rgb(40_30_20/0.45)] transition-transform duration-500 hover:rotate-0 sm:p-4 sm:pb-20">
             <span aria-hidden="true" className="absolute -top-4 left-1/2 h-8 w-28 -translate-x-1/2 -rotate-3 rounded-sm bg-amber-200/80 shadow-sm" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -64,7 +64,7 @@ export function Homenagem() {
           <ol className="mt-10 space-y-6 border-l-2 border-dashed border-primary/30 pl-7">
             {HISTORIA.map((passo, i) => (
               <motion.li key={passo.quando} {...surgir(0.1 + i * 0.07)} className="relative">
-                <span aria-hidden="true" className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-4 border-[#f8f6f1] bg-primary" />
+                <span aria-hidden="true" className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-4 border-[oklch(0.975_0.02_60)] bg-primary" />
                 <h3 className="font-bold">{passo.quando}</h3>
                 <p className="mt-1 text-muted-foreground">{passo.texto}</p>
               </motion.li>

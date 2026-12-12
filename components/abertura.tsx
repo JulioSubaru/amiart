@@ -1,5 +1,5 @@
 import { Archivo, Figtree } from "next/font/google"
-import { AtSign, Scissors } from "lucide-react"
+import { AtSign } from "lucide-react"
 import Brusha from "@/components/ui/brusha-illustration-studio-hero"
 import ProfileHoverCard from "@/components/ui/profile-hover-card"
 import { INSTAGRAM_BEATRIZ } from "@/lib/equipe"
@@ -31,14 +31,13 @@ export function Abertura() {
       {/* Beatriz, responsável pelo ateliê, no canto direito (só em telas largas; no celular ela aparece na homenagem) */}
       <div className="pointer-events-none absolute inset-y-0 right-[4%] hidden items-start pt-[5svh] lg:flex">
         <ProfileHoverCard
-          className="pointer-events-auto h-[min(28rem,60svh)] w-[min(19rem,24vw)] bg-card"
+          className="pointer-events-auto h-[min(30rem,64svh)] w-[min(20rem,25vw)] bg-card"
           name="Beatriz"
           image="/img/equipe/beatriz.webp"
           imageAlt="Beatriz, responsável pela Amiart"
-          description="Faz as peças e cuida das encomendas e dos projetos da Amiart."
+          description="Faz as peças e cuida das encomendas da Amiart."
           stats={[
-            { icon: <Scissors className="h-4 w-4" />, value: "Crochê", label: "feito à mão" },
-            { icon: <AtSign className="h-4 w-4" />, value: "ha_bibiis", label: "" },
+            { icon: <AtSign className="h-4 w-4" />, value: "ha_bibiis", label: "no Instagram" },
           ]}
           buttonLabel="Seguir no Instagram"
           buttonHref={INSTAGRAM_BEATRIZ}

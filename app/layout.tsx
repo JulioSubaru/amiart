@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
+import { Nunito } from "next/font/google"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { Notificacoes } from "@/components/notificacoes"
+
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: "swap" })
 
 export const metadata: Metadata = {
   title: "Amiart — Amigurumis feitos à mão",
@@ -11,8 +14,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <body className="min-h-screen">
+    <html lang="pt-BR" className={nunito.variable}>
+      <body className="min-h-screen font-sans">
+        {/* Fundo fixo (o conteúdo rola por cima) */}
+        <div aria-hidden="true" className="fundo-fofo pointer-events-none fixed inset-0 -z-10" />
         <SiteHeader />
         {children}
         <Notificacoes />

@@ -30,7 +30,7 @@ const services: Service[] = [
 
 export function Servicos() {
   return (
-    <section id="servicos" className="bg-background py-16">
+    <section id="servicos" className="py-16">
       <div className="mx-auto mb-12 max-w-6xl px-4">
         <h2 className="text-5xl font-bold tracking-tighter">Serviços.</h2>
       </div>

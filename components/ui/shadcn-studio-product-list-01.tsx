@@ -25,7 +25,7 @@ const brl = (centavos: number) =>
 
 const ProductList = ({ products }: ProductProps) => {
   return (
-    <section className="bg-muted py-8 sm:py-12" id="pecas">
+    <section className="py-12 sm:py-16" id="pecas">
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         <div className="space-y-4">
           <p className="text-sm font-medium">Amiart ateliê</p>
