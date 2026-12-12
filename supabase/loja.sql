@@ -24,18 +24,19 @@ create policy "produtos: ver ativos" on public.produtos
 revoke all on public.produtos from anon, authenticated;
 grant select on public.produtos to anon, authenticated;
 
--- Peças de exemplo (edite no Table Editor)
+-- Peças (nomes e fotos). Preço e estoque ficam como "a combinar": preencha no Table Editor.
 insert into public.produtos (slug, nome, descricao, imagem, ordem) values
-  ('amigurumi-1', 'Amigurumi 1', 'Peça de crochê feita à mão.', '/img/produtos/1.jpg', 1),
-  ('amigurumi-2', 'Amigurumi 2', 'Peça de crochê feita à mão.', '/img/produtos/2.jpg', 2),
-  ('amigurumi-3', 'Amigurumi 3', 'Peça de crochê feita à mão.', '/img/produtos/3.jpg', 3),
-  ('amigurumi-4', 'Amigurumi 4', 'Peça de crochê feita à mão.', '/img/produtos/4.jpg', 4),
-  ('amigurumi-5', 'Amigurumi 5', 'Peça de crochê feita à mão.', '/img/produtos/5.jpg', 5),
-  ('amigurumi-6', 'Amigurumi 6', 'Peça de crochê feita à mão.', '/img/produtos/6.jpg', 6),
-  ('amigurumi-7', 'Amigurumi 7', 'Peça de crochê feita à mão.', '/img/produtos/7.jpg', 7),
-  ('amigurumi-8', 'Amigurumi 8', 'Peça de crochê feita à mão.', '/img/produtos/8.jpg', 8),
-  ('amigurumi-9', 'Amigurumi 9', 'Peça de crochê feita à mão.', '/img/produtos/9.jpg', 9),
-  ('amigurumi-10', 'Amigurumi 10', 'Peça de crochê feita à mão.', '/img/produtos/10.jpg', 10),
-  ('amigurumi-11', 'Amigurumi 11', 'Peça de crochê feita à mão.', '/img/produtos/11.jpg', 11),
-  ('amigurumi-12', 'Amigurumi 12', 'Peça de crochê feita à mão.', '/img/produtos/12.jpg', 12)
-on conflict (slug) do nothing;
+  ('amigurumi-1', 'Bichinho azul e creme gordinho', 'Feito à mão em crochê.', '/img/produtos/1.jpg', 1),
+  ('amigurumi-2', 'Bola vermelha e branca', 'Bolinha de crochê vermelha e branca, feita à mão.', '/img/produtos/2.jpg', 2),
+  ('amigurumi-3', 'Fantasminha verde que brilha no escuro', 'Fantasminha de crochê que brilha no escuro.', '/img/produtos/3.jpg', 3),
+  ('amigurumi-4', 'Abóbora de Halloween', 'Abóbora de crochê com rostinho sorridente.', '/img/produtos/4.jpg', 4),
+  ('amigurumi-5', 'Herói de teia vermelho e azul', 'Boneco de crochê vermelho e azul, com detalhes de teia.', '/img/produtos/5.jpg', 5),
+  ('amigurumi-6', 'Chaveirinho de teia vermelho e azul', 'Chaveiro pequeno de crochê vermelho e azul.', '/img/produtos/6.jpg', 6),
+  ('amigurumi-7', 'Polvo azul de laço branco', 'Polvo de crochê azul com laço branco.', '/img/produtos/7.jpg', 7),
+  ('amigurumi-8', 'Chaveiros fantasminha coloridos', 'Kit de chaveiros fantasminha de crochê, em cores variadas.', '/img/produtos/8.jpg', 8),
+  ('amigurumi-9', 'Chaveiro personagem azul e bege', 'Chaveiro de crochê de personagem azul e bege.', '/img/produtos/9.jpg', 9),
+  ('amigurumi-10', 'Bichinho amarelo com capuz', 'Bichinho de crochê amarelo com capuz preto.', '/img/produtos/10.jpg', 10),
+  ('amigurumi-11', 'Chaveiros bolinha de olhos', 'Kit de chaveiros bolinha de olhos, feitos à mão.', '/img/produtos/11.jpg', 11),
+  ('amigurumi-12', 'Elefantinho azul', 'Elefantinho de crochê azul, feito à mão.', '/img/produtos/12.jpg', 12)
+on conflict (slug) do update set
+  nome = excluded.nome, descricao = excluded.descricao, imagem = excluded.imagem, ordem = excluded.ordem;
