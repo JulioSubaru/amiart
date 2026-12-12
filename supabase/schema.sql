@@ -52,7 +52,7 @@ set search_path = ''
 as $$
 declare
   uid uuid := auth.uid();
-  nome text := lower(trim(coalesce(p_username, '')));
+  v_nome text := lower(trim(coalesce(p_username, '')));
   recentes int;
   atual text;
 begin
@@ -69,13 +69,13 @@ begin
   end if;
   insert into public.acoes_limite (user_id, acao) values (uid, 'escolher_username');
 
-  if length(nome) < 3 or length(nome) > 30 then
+  if length(v_nome) < 3 or length(v_nome) > 30 then
     return jsonb_build_object('ok', false, 'erro', 'formato');
   end if;
-  if nome !~ '^[a-z0-9_][a-z0-9_.]{1,28}[a-z0-9_]$' or nome ~ '\.\.' then
+  if v_nome !~ '^[a-z0-9_][a-z0-9_.]{1,28}[a-z0-9_]$' or v_nome ~ '\.\.' then
     return jsonb_build_object('ok', false, 'erro', 'formato');
   end if;
-  if exists (select 1 from public.usernames_reservados where nome = escolher_username.nome) then
+  if exists (select 1 from public.usernames_reservados r where r.nome = v_nome) then
     return jsonb_build_object('ok', false, 'erro', 'reservado');
   end if;
 
@@ -85,12 +85,12 @@ begin
   end if;
 
   begin
-    insert into public.profiles (id, username) values (uid, nome);
+    insert into public.profiles (id, username) values (uid, v_nome);
   exception when unique_violation then
     return jsonb_build_object('ok', false, 'erro', 'em_uso');
   end;
 
-  return jsonb_build_object('ok', true, 'username', nome);
+  return jsonb_build_object('ok', true, 'username', v_nome);
 end;
 $$;
 

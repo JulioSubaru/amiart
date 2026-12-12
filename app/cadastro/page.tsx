@@ -76,7 +76,7 @@ function Cadastro() {
     if (!supabase || problema) return
     setMsgUsuario("Salvando…")
     const { data, error } = await supabase.rpc("escolher_username", { p_username: usuario })
-    if (error) { setMsgUsuario("Não foi possível salvar agora. Tente de novo."); notificar("Não foi possível salvar o usuário.", "erro"); return }
+    if (error) { console.error("escolher_username:", error.code, error.message); setMsgUsuario("Não foi possível salvar agora. Tente de novo."); notificar("Não foi possível salvar o usuário.", "erro"); return }
     if (data?.ok || data?.erro === "ja_escolhido") { notificar("Usuário salvo!"); setEtapa("dados"); return }
     const msg = MENSAGENS_USUARIO[data?.erro] ?? "Não foi possível salvar."
     setMsgUsuario(msg)
@@ -89,7 +89,7 @@ function Cadastro() {
     <main className="mx-auto my-8 max-w-md rounded-2xl border bg-card p-6">
       {etapa !== "carregando" && etapa !== "naoConfigurado" && (
         <div className="mb-5 flex gap-1.5" aria-hidden="true">
-          {[0, 1, 2, 3].map(i => (
+          {[0, 1, 2].map(i => (
             <i key={i} className={`h-1.5 flex-1 rounded-full ${i <= (indice[etapa] ?? 0) ? "bg-primary" : "bg-border"}`} />
           ))}
         </div>
